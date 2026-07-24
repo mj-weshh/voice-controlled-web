@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens per docs/DESIGN.md — Deep Slate / Neon Cyan, WCAG 2.1 AAA.
+ * Dark-mode only: this UI has no light theme, matching the accessibility
+ * rationale (users who can't easily adjust screen brightness).
+ */
+:root {
+  --color-bg-base: #0f172a;
+  --color-surface: #1e293b;
+  --color-surface-border: #334155;
+  --color-accent-primary: #22d3ee;
+  --color-accent-primary-soft: #67e8f9;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-danger: #f87171;
+}
+
+@theme inline {
+  --color-bg-base: var(--color-bg-base);
+  --color-surface: var(--color-surface);
+  --color-surface-border: var(--color-surface-border);
+  --color-accent-primary: var(--color-accent-primary);
+  --color-accent-primary-soft: var(--color-accent-primary-soft);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-danger: var(--color-danger);
+  --font-sans: var(--font-inter);
+
+  --animate-hud-pulse: hud-pulse 1.2s ease-in-out infinite;
+  --animate-wave-bar: wave-bar 1s ease-in-out infinite;
+  --animate-modal-in: modal-in 0.18s ease-out;
+  --animate-card-depress: card-depress 0.15s ease-out;
+}
+
+@keyframes hud-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+@keyframes wave-bar {
+  0%, 100% { height: 6px; }
+  50% { height: 22px; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes card-depress {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+body {
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+}
+
+/* Hide scrollbars on row carousels while keeping them scrollable. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The "Vocal Cursor" — dominant focus state, per docs/DESIGN.md section 3A. */
+.vocal-cursor-focused {
+  outline: 4px solid var(--color-accent-primary);
+  outline-offset: 4px;
+  border-radius: 8px;
+  box-shadow: 0 0 12px var(--color-accent-primary);
+}
