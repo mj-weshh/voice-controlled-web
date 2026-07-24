@@ -6,7 +6,10 @@ const WAVE_DELAYS = ["0s", "0.15s", "0.3s", "0.45s"];
 
 /**
  * Global Status HUD (docs/DESIGN.md 3B) — the persistent, bottom-center
- * indicator of FSM state: Listening, Action Recognized, or Paused.
+ * indicator of FSM state: Listening, Processing, Action Recognized, or
+ * Paused. Precedence: Paused (explicit user action) beats a just-resolved
+ * command flash, which beats a still-in-flight Processing frame, which
+ * beats the resting Listening waveform.
  */
 export function StatusHud() {
   const { state } = useNav();
@@ -15,7 +18,9 @@ export function StatusHud() {
     ? "paused"
     : state.flashCommand
       ? "command"
-      : "listening";
+      : state.processing
+        ? "processing"
+        : "listening";
 
   return (
     <div
@@ -29,6 +34,7 @@ export function StatusHud() {
           {state.flashCommand}
         </span>
       )}
+      {mode === "processing" && <ProcessingIndicator />}
       {mode === "listening" && <ListeningIndicator />}
     </div>
   );
@@ -54,6 +60,20 @@ function PausedIndicator() {
       </div>
       <span className="text-sm font-bold tracking-[0.06em] text-danger line-through">
         PAUSED
+      </span>
+    </>
+  );
+}
+
+function ProcessingIndicator() {
+  return (
+    <>
+      <div
+        className="h-5 w-5 shrink-0 animate-processing-spin rounded-full border-2 border-warning/30 border-t-warning"
+        aria-hidden
+      />
+      <span className="text-sm font-semibold tracking-wide text-warning">
+        Processing…
       </span>
     </>
   );

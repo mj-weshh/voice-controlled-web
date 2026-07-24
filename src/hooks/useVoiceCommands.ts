@@ -18,6 +18,13 @@ interface UseVoiceCommandsOptions {
    * sources already share the docs/RULES.md §3 `VoiceCommand` vocabulary.
    */
   onCommand: (command: VoiceCommand) => void;
+  /**
+   * Reports the Processing phase (docs/ARCHITECTURE.md's Listening ->
+   * Processing -> Navigation_Updated transition) — typically a
+   * `NavProvider`'s `setProcessing`, so the Status HUD can show its
+   * Processing state (docs/DESIGN.md 3B) while a chunk is in flight.
+   */
+  onProcessingChange?: (processing: boolean) => void;
   confidenceThreshold?: number;
 }
 
@@ -39,6 +46,7 @@ interface UseVoiceCommandsResult {
 export function useVoiceCommands({
   predictCommand,
   onCommand,
+  onProcessingChange,
   confidenceThreshold = DEFAULT_CONFIDENCE_THRESHOLD,
 }: UseVoiceCommandsOptions): UseVoiceCommandsResult {
   const { status, error, lastSpectrogram, start, stop } = useMicrophone();
@@ -48,6 +56,7 @@ export function useVoiceCommands({
     if (!lastSpectrogram || isPredicting.current) return;
 
     isPredicting.current = true;
+    onProcessingChange?.(true);
     predictCommand(lastSpectrogram.data)
       .then((prediction) => {
         if (prediction.confidence >= confidenceThreshold) {
@@ -56,8 +65,9 @@ export function useVoiceCommands({
       })
       .finally(() => {
         isPredicting.current = false;
+        onProcessingChange?.(false);
       });
-  }, [lastSpectrogram, predictCommand, onCommand, confidenceThreshold]);
+  }, [lastSpectrogram, predictCommand, onCommand, onProcessingChange, confidenceThreshold]);
 
   return { status, error, start, stop };
 }

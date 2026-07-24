@@ -17,10 +17,11 @@ interface VoiceCommandBridgeProps {
  * not product UI.
  */
 export function VoiceCommandBridge({ predictCommand }: VoiceCommandBridgeProps) {
-  const { dispatchCommand } = useNav();
+  const { dispatchCommand, setProcessing } = useNav();
   const { status, error, start, stop } = useVoiceCommands({
     predictCommand,
     onCommand: dispatchCommand,
+    onProcessingChange: setProcessing,
   });
 
   return (

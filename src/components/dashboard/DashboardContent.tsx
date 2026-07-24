@@ -30,6 +30,7 @@ export function DashboardContent({ rows }: { rows: ShowRow[] }) {
           rowIndex={rowIndex}
           focusedRow={state.focusedRow}
           focusedCol={state.focusedCol}
+          flashCommand={state.flashCommand}
         />
       ))}
 

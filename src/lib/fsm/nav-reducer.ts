@@ -14,6 +14,8 @@ export function createNavReducer(rowLengths: number[]) {
         return { ...state, flashCommand: null };
       case "CLOSE_MODAL":
         return { ...state, modalOpen: false };
+      case "SET_PROCESSING":
+        return { ...state, processing: action.processing };
       case "COMMAND":
         return applyCommand(state, action.command, rowLengths);
       default:

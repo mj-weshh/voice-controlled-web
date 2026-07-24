@@ -16,6 +16,10 @@ export function createMockPredictCommand(): PredictCommand {
   return async () => {
     const command = CYCLE[index % CYCLE.length];
     index++;
+    // Artificial latency so the HUD's Processing state (docs/DESIGN.md 3B)
+    // is visible for debugging. Real ONNX inference targets <50ms
+    // (docs/PRD.md KPI) — this mock is not a latency reference.
+    await new Promise((resolve) => setTimeout(resolve, 220));
     return { command, confidence: 0.9 };
   };
 }
