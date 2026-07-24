@@ -1,0 +1,34 @@
+site_name: Voice-to-Action Accessibility Interface
+site_description: Documentation for the voice-controlled-web project.
+docs_dir: docs
+repo_name: voice-controlled-web
+
+nav:
+  - Home: index.md
+  - Product Requirements: PRD.md
+  - Architecture: ARCHITECTURE.md
+  - Design System: DESIGN.md
+  - Database Schema: SCHEMA.md
+  - Coding Rules: RULES.md
+  - Project Plan: PROJECT_PLAN.md
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: cyan
+    accent: cyan
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - content.code.copy
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - tables
+  - toc:
+      permalink: true
