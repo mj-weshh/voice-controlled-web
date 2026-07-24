@@ -16,6 +16,7 @@ interface NavContextValue {
   state: NavState;
   dispatchCommand: (command: VoiceCommand) => void;
   closeModal: () => void;
+  setProcessing: (processing: boolean) => void;
 }
 
 const NavContext = createContext<NavContextValue | null>(null);
@@ -49,10 +50,14 @@ export function NavProvider({ rowLengths, children }: NavProviderProps) {
     [],
   );
   const closeModal = useCallback(() => dispatch({ type: "CLOSE_MODAL" }), []);
+  const setProcessing = useCallback(
+    (processing: boolean) => dispatch({ type: "SET_PROCESSING", processing }),
+    [],
+  );
 
   const value = useMemo(
-    () => ({ state, dispatchCommand, closeModal }),
-    [state, dispatchCommand, closeModal],
+    () => ({ state, dispatchCommand, closeModal, setProcessing }),
+    [state, dispatchCommand, closeModal, setProcessing],
   );
 
   return <NavContext.Provider value={value}>{children}</NavContext.Provider>;
